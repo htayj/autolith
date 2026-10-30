@@ -32,6 +32,7 @@
                                      (if mode
                                          '#:autolith-script-configure-locked-cffi
                                          '#:autolith-script-configure-cffi)))
+                 (push source-root asdf:*central-registry*)
                  (asdf:load-asd (merge-pathnames "autolith.asd" source-root))
                  (let ((daemon-p (equal (first arguments) "--autolith-daemon")))
                    (if daemon-p
