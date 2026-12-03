@@ -198,6 +198,11 @@
   test-telemetry-worker-narratives
   test-telemetry-subprocess-cancellation
   test-supervised-process-loader-path
+  test-telemetry-worker-source-fallback
+  test-telemetry-worker-unavailable-logged-once
+  test-telemetry-source-worker-limit
+  test-supervised-process-loader-environment
+  test-telemetry-worker-early-exit-logged-once
   test-supervised-request-readerless-pipe-cancellation
   test-supervised-request-delayed-io-cancellation
   test-telemetry-concurrent-process-retirement
