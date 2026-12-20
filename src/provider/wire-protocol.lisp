@@ -621,15 +621,17 @@ NIL leaves the service default in place."))
   (when-let ((web-search-tool (provider-web-search-tool configuration)))
     (list web-search-tool)))
 
-(-> provider--responses-suffix-field-p (responses-api-provider string string) boolean)
-(defun provider--responses-suffix-field-p (provider name endpoint)
-  "Return true if PROVIDER uses split instructions on the named built-in Responses route."
+(-> provider--responses-suffix-field-p (responses-api-provider string list) boolean)
+(defun provider--responses-suffix-field-p (provider name endpoints)
+  "Return true if PROVIDER uses split instructions on the named built-in Responses route.
+
+ENDPOINTS lists the endpoint addresses of that route."
   (let ((registration (model-provider-registration provider)))
     (and registration
          (eq (provider-registration-source registration) ':builtin)
          (equal (provider-registration-name registration) name)
          (let ((configuration (provider-configuration provider)))
-           (and (equal (config :provider-endpoint configuration) endpoint)
+           (and (member (config :provider-endpoint configuration) endpoints :test #'equal)
                 (member (config :model configuration) '("gpt-6.3-astra" "gpt-6.2-astra" "gpt-6.2-sol")
                         :test #'equal)
                 t)))))
@@ -637,7 +639,7 @@ NIL leaves the service default in place."))
 (defmethod provider-responses-instructions-placement
     ((provider codex-subscription-provider))
   "Split stable and temporary instructions on supported built-in Codex routes."
-  (if (provider--responses-suffix-field-p provider "chatgpt" "https://chatgpt.com/backend-api/codex/responses")
+  (if (provider--responses-suffix-field-p provider "chatgpt" *codex-responses-split-instruction-endpoints*)
       ':input-prefix-and-top-level-suffix
       ':top-level))
 

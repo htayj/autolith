@@ -3082,6 +3082,14 @@ a Responses function-call output has."
                 (and (eql 0 (search goal instructions))
                      row-position request-position (< (length goal) row-position request-position))
                 "the direct route orders the goal, catalog and one-request context in instructions"))
+             (let* ((proxy-url "http://proxy.invalid/codex/responses")
+                    (proxied   (let ((*codex-responses-split-instruction-endpoints*
+                                       (cons proxy-url *codex-responses-split-instruction-endpoints*)))
+                                 (send proxy-url))))
+               (test-assert
+                (and (string= (json-encode first-input) (json-encode (json-get proxied "input")))
+                     (equal instructions (json-get proxied "instructions")))
+                "a listed proxy endpoint receives the layout of the direct route"))
              (conversation-append-provider-item
               conversation (json-object "type" "reasoning" "summary" #() "encrypted_content" "opaque-astra-envelope"))
              (conversation-append-provider-item

@@ -21,6 +21,13 @@
   "https://chatgpt.com/backend-api/codex/responses"
   "The current ChatGPT Codex Responses endpoint.")
 
+(defparameter *codex-responses-split-instruction-endpoints*
+  (list "https://chatgpt.com/backend-api/codex/responses")
+  "The Codex Responses endpoints that receive split instructions.
+
+A proxy that forwards requests unchanged to the ChatGPT Codex endpoint may be
+added here. Its requests then use the layout of the built-in endpoint.")
+
 ;; ChatGPT browser OAuth behavior inspected at
 ;; https://github.com/openai/codex commit
 ;; 94cbbddafc1776d5e377bca1b05932c697e82238.

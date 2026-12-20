@@ -48,7 +48,7 @@
 (defmethod provider-responses-instructions-placement ((provider openai-api-provider))
   "Split stable and temporary instructions on supported built-in public Responses routes."
   (if (and (eq (class-of provider) (find-class 'openai-api-provider))
-           (provider--responses-suffix-field-p provider "openai-api" "https://api.openai.com/v1/responses"))
+           (provider--responses-suffix-field-p provider "openai-api" (list "https://api.openai.com/v1/responses")))
       ':input-prefix-and-top-level-suffix
       (call-next-method)))
 
